@@ -1,0 +1,195 @@
+---
+title: "Herpetofauna del Caribe Colombiano — Análisis Exploratorio"
+author: "Jair David barrera Liñán"
+date: "2026-05-13"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    theme: journal
+---
+
+## Introducción
+
+```{r}
+#| echo: false
+#|label: creación-dataframe-para-codigo-inline
+herp_caribe <- read.csv("datos/herpetofauna_caribe_listo.csv")
+library(knitr)
+```
+
+Colombia es reconocido como uno de los países con mayor biodiversidad del planeta. Gran parte de esta riqueza biológica se concentra en la región **Caribe**, particularmente en el ecosistema de **bosque seco tropical (BST)**, uno de los más representativos y, a la vez, más amenazados del país. Esta región, conformada por siete departamentos y caracterizada por condiciones geográficas y climáticas particulares, constituye un escenario de gran relevancia para la investigación científica.
+
+En el presente trabajo se explora la herpetofauna característica de la región Caribe colombiana a partir de datos recopilados en tres departamentos: Atlántico, Magdalena y Córdoba durante 2023. El estudio abarca `r length(unique(herp_caribe$municipio))` municipios y `r length(unique(herp_caribe$localidad))` localidades distribuidas en estos territorios con un total de `r nrow (herp_caribe)` registros. El proceso de muestreo y recopilación de información permitió obtener datos correspondientes a diferentes órdenes taxonómicos, así como variables biológicas y ecológicas tales como:
+
+- Sexo
+
+- Peso
+
+- Longitud SVL
+
+- Estado de conservación
+
+La información obtenida permite desarrollar análisis específicos sobre la composición y características de la herpetofauna regional. Sin embargo, debido a los objetivos de este primer enfoque preliminar, el presente trabajo se centrará en la descripción general de los datos recopilados, proporcionando así una perspectiva amplia de la herpetofauna del Caribe colombiano.
+
+------------------------------------------------------------------------
+
+## Carga y exploración del data frame
+
+```{r}
+#| echo: false
+#| label: cargue-de-datos
+
+kable(read.csv("datos/herpetofauna_caribe_listo.csv"))
+
+
+
+
+cat("Dimensiones del data frame:",nrow(herp_caribe) , "Filas,", ncol(herp_caribe),"Columnas.")
+
+```
+
+### Primeros registros
+
+```{r}
+#| echo: false
+#| label: primeros registros
+kable(head(herp_caribe,5))
+
+```
+
+### Estructura del data frame
+
+```{r}
+#| echo: false
+#| label: STR
+
+kable(str(herp_caribe))
+
+```
+
+La información registrada en este marco de datos consta de 60 observaciones de 21 variables, de las cuales 4 son de tipo "entero", 2 de tipo "numerico" y los datos restantes de de tipo "caracter" . Al registrar distintas clase nos permite obtener información general de la herpetofauna de la región, pero también nos permite ahondar específicamente en algunos ordenes y familias.
+
+------------------------------------------------------------------------
+
+## Análisis exploratorio
+
+### Gráfico 1: Registros por ecosistema
+
+```{r}
+#| label: gráfico-por-ecosistema
+#| echo: false
+#| fig-cap: Número de registros de herpetofauna por ecosistema. Datos del Caribe colombiano (Atlántico, Córdoba, Magdalena).
+registro_ecosistema <- sort(table(herp_caribe$ecosistema), decreasing = TRUE)
+
+# Crear el barplot y guardar posiciones de las barras
+bp <- barplot(
+  registro_ecosistema,
+  main      = "Registros de herpetofauna por ecosistema",
+  xlab      = "Ecosistema",
+  ylab      = "Número de registros",
+  col       = "#2d6a4f",
+  border    = "orange",
+  las       = 2,
+  cex.names = 0.65
+)
+
+
+# Agregar números encima de las barras
+text(
+  x = bp,
+  y = registro_ecosistema,
+  label = registro_ecosistema,
+  pos = 3,     # 3 = arriba
+  cex = 0.8
+)
+
+
+```
+
+Los ecosistemas con mayor representatividad en términos de registros fueron el **Bosque Seco Tropical (BST)** y los **humedales** (Gráfico 1), lo que subraya la relevancia de estas coberturas para la herpetofauna del Caribe colombiano. No obstante, el número de registros en ciénagas, manglares y áreas boscosas resultó inferior a lo esperado, considerando el potencial de biodiversidad que teóricamente albergan estos hábitats. Esta discrepancia amerita una evaluación profunda de los factores subyacentes, tales como posibles efectos de la contaminación antropogénica, el deterioro progresivo de la calidad del ecosistema o una representatividad insuficiente en el diseño de los sitios de muestreo.
+
+### Gráfico 2: Variable morfométrica por clase
+
+```{r}
+#| echo: false
+#| label: gráfico-dispersión-longitudsvl-vs-peso
+#| fig-cap: Relación longitud SVL vs peso de todos los registros
+
+colores <- ifelse(
+  herp_caribe$clase == "Amphibia",
+  "darkgreen",
+  "orange"
+)
+
+plot(
+  herp_caribe$longitud_svl_mm,
+  herp_caribe$peso_g,
+  type = "p",
+  main = "Condición corporal por clase",
+  xlab = "Longitud SVL (mm)",
+  ylab = "Peso (g)",
+  col  = colores,
+  log  = "y"
+)
+
+
+legend(
+  "topleft",
+  legend = c("Amphibia", "Reptilia"),
+  fill   = c("darkgreen", "orange"),
+)
+```
+
+### Gráfico 3: Distribución de longitud svl (mm) por clase
+
+```{r}
+#| echo: false
+#| label: boxplot
+#| fig-cap: Distribución de la longitud hocico-cloaca (SVL, mm) por clase taxonómica. como es de esperarse, los reptiles tienen mayor variabilidad.
+
+medianas <- tapply(
+  herp_caribe$peso_g,
+  herp_caribe$clase,
+  median
+)
+
+boxplot(
+  longitud_svl_mm ~ clase,
+  data = herp_caribe,
+  main = "Longitud hocico-cloaca por clase taxonómica",
+  xlab = "Clase",
+  ylab = "Longitud SVL (mm)",
+  col  = c("green", "orange")
+)
+
+legend(
+  "topleft",
+  legend = c(
+    paste("mediana Amphibia:", round(medianas["Amphibia"], 2),"mm"),
+    paste("mediana Reptilia:", round(medianas["Reptilia"], 2), "mm")
+  ),
+  bty = "n"
+)
+```
+
+Los gráficos 2 y 3 presentan datos de carácter morfométrico. En el primero, la dispersión de los puntos revela una marcada diferencia en la variabilidad de la relación longitud-peso entre las clases Amphibia y Reptilia. Esta tendencia es consistente con el segundo gráfico, donde los reptiles exhibieron longitudes hocico-cloaca SVL significativamente mayores a las de los anfibios. Por su parte, el análisis del diagrama de caja para Reptilia en el gráfico 2 indica una asimetría en la distribución de los datos. Este comportamiento es coherente tanto con la naturaleza de los grupos taxonómicos evaluados como con las características de la zona de estudio; la región Caribe colombiana se caracteriza por una mayor extensión de Bosque Seco Tropical BST en comparación con ecosistemas lénticos como humedales y ciénagas, lo que favorece el registro de especies de reptiles pequeños asociados al bosque seco frente a grandes reptiles, tales como `r herp_caribe$especie[herp_caribe$longitud_svl_mm>1500]` , que son los datos atípicos resaltados sobre el bigote de la caja.
+
+-------------------------------------------------------------------------------------------
+
+::: callout-caution
+## Sobre el contenido del texto
+
+Las afirmaciones hechas en la introducción y el cuerpo de trabajo se realizaron bajo el supuesto del autor. Aunque se escribió del conocimiento, no se puede tomar como autoridad en el tema. Dado la flexibilidad de este trabajo el autor no consideró necesario citar bibliográfica-mente esas afirmaciones.
+:::
+
+------------------------------------------------------------------------------------------
+
+## Reflexiones
+
+Quarto nos da la facilidad de integrar código junto a la interpretación analizada de una forma visual y estructurada. Esto hace que las investigaciones y datos sean más fáciles de compartir, reproducir y cambiar.
+
+Por ejemplo, alguien que quiera hacer un ejercicio parecido con registros de este data frame pero con datos de años más recientes. Solo tendrían que cambiar el data frame o añadir otro archivo a la carpeta de datos y correr el mismo código que se ha escrito en este informe. De esa forma tendrá información para poder comparar.
+
+Otra facilidad que da quarto es su posibilidad de integración con Git y su control de versiones. Al ser capaz de ofertar datos y análisis en mundo de código abierto, da la posibilidad de dispara exponencial-mente el conocimiento y su divulgación. Por ejemplo, un proyecto de millones de datos, en los que miles de científicos trabajando a la vez con distintos enfoques y objetivos a partir de la misma información. Eso permite ahondar en áreas de conocimiento de manera más rápida y eficiente.

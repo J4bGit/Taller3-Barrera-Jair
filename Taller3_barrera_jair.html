@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jair David barrera Liñán">
+<meta name="dcterms.date" content="2026-05-13">
+
+<title>Herpetofauna del Caribe Colombiano — Análisis Exploratorio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Taller3_barrera_jair_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Taller3_barrera_jair_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Taller3_barrera_jair_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Taller3_barrera_jair_files/libs/quarto-html/popper.min.js"></script>
+<script src="Taller3_barrera_jair_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Taller3_barrera_jair_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Taller3_barrera_jair_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Taller3_barrera_jair_files/libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Taller3_barrera_jair_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Taller3_barrera_jair_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Taller3_barrera_jair_files/libs/bootstrap/bootstrap-ebda192607b4aaa0c2c12f42de2f2d18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción">Introducción</a></li>
+  <li><a href="#carga-y-exploración-del-data-frame" id="toc-carga-y-exploración-del-data-frame" class="nav-link" data-scroll-target="#carga-y-exploración-del-data-frame">Carga y exploración del data frame</a>
+  <ul class="collapse">
+  <li><a href="#primeros-registros" id="toc-primeros-registros" class="nav-link" data-scroll-target="#primeros-registros">Primeros registros</a></li>
+  <li><a href="#estructura-del-data-frame" id="toc-estructura-del-data-frame" class="nav-link" data-scroll-target="#estructura-del-data-frame">Estructura del data frame</a></li>
+  </ul></li>
+  <li><a href="#análisis-exploratorio" id="toc-análisis-exploratorio" class="nav-link" data-scroll-target="#análisis-exploratorio">Análisis exploratorio</a>
+  <ul class="collapse">
+  <li><a href="#gráfico-1-registros-por-ecosistema" id="toc-gráfico-1-registros-por-ecosistema" class="nav-link" data-scroll-target="#gráfico-1-registros-por-ecosistema">Gráfico 1: Registros por ecosistema</a></li>
+  <li><a href="#gráfico-2-variable-morfométrica-por-clase" id="toc-gráfico-2-variable-morfométrica-por-clase" class="nav-link" data-scroll-target="#gráfico-2-variable-morfométrica-por-clase">Gráfico 2: Variable morfométrica por clase</a></li>
+  <li><a href="#gráfico-3-distribución-de-longitud-svl-mm-por-clase" id="toc-gráfico-3-distribución-de-longitud-svl-mm-por-clase" class="nav-link" data-scroll-target="#gráfico-3-distribución-de-longitud-svl-mm-por-clase">Gráfico 3: Distribución de longitud svl (mm) por clase</a></li>
+  </ul></li>
+  <li><a href="#reflexiones" id="toc-reflexiones" class="nav-link" data-scroll-target="#reflexiones">Reflexiones</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Herpetofauna del Caribe Colombiano — Análisis Exploratorio</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jair David barrera Liñán </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 13, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción" class="level2">
+<h2 class="anchored" data-anchor-id="introducción">Introducción</h2>
+<p>Colombia es reconocido como uno de los países con mayor biodiversidad del planeta. Gran parte de esta riqueza biológica se concentra en la región <strong>Caribe</strong>, particularmente en el ecosistema de <strong>bosque seco tropical (BST)</strong>, uno de los más representativos y, a la vez, más amenazados del país. Esta región, conformada por siete departamentos y caracterizada por condiciones geográficas y climáticas particulares, constituye un escenario de gran relevancia para la investigación científica.</p>
+<p>En el presente trabajo se explora la herpetofauna característica de la región Caribe colombiana a partir de datos recopilados en tres departamentos: Atlántico, Magdalena y Córdoba durante 2023. El estudio abarca 27 municipios y 45 localidades distribuidas en estos territorios con un total de 60 registros. El proceso de muestreo y recopilación de información permitió obtener datos correspondientes a diferentes órdenes taxonómicos, así como variables biológicas y ecológicas tales como:</p>
+<ul>
+<li><p>Sexo</p></li>
+<li><p>Peso</p></li>
+<li><p>Longitud SVL</p></li>
+<li><p>Estado de conservación</p></li>
+</ul>
+<p>La información obtenida permite desarrollar análisis específicos sobre la composición y características de la herpetofauna regional. Sin embargo, debido a los objetivos de este primer enfoque preliminar, el presente trabajo se centrará en la descripción general de los datos recopilados, proporcionando así una perspectiva amplia de la herpetofauna del Caribe colombiano.</p>
+<hr>
+</section>
+<section id="carga-y-exploración-del-data-frame" class="level2">
+<h2 class="anchored" data-anchor-id="carga-y-exploración-del-data-frame">Carga y exploración del data frame</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 1%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_registro</th>
+<th style="text-align: left;">especie</th>
+<th style="text-align: left;">nombre_comun</th>
+<th style="text-align: left;">clase</th>
+<th style="text-align: left;">orden</th>
+<th style="text-align: left;">familia</th>
+<th style="text-align: left;">departamento</th>
+<th style="text-align: left;">municipio</th>
+<th style="text-align: left;">localidad</th>
+<th style="text-align: left;">ecosistema</th>
+<th style="text-align: right;">latitud</th>
+<th style="text-align: right;">longitud</th>
+<th style="text-align: left;">fecha</th>
+<th style="text-align: right;">num_individuos</th>
+<th style="text-align: right;">longitud_svl_mm</th>
+<th style="text-align: right;">peso_g</th>
+<th style="text-align: left;">sexo</th>
+<th style="text-align: left;">estado_uicn</th>
+<th style="text-align: left;">endemica_colombia</th>
+<th style="text-align: left;">metodo_captura</th>
+<th style="text-align: left;">observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Iguana iguana</td>
+<td style="text-align: left;">Iguana verde</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Iguanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Isla Salamanca</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9843</td>
+<td style="text-align: right;">-74.8312</td>
+<td style="text-align: left;">2023-03-12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Adulto reproductivo</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Iguana iguana</td>
+<td style="text-align: left;">Iguana verde</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Iguanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Isla Salamanca</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9843</td>
+<td style="text-align: right;">-74.8312</td>
+<td style="text-align: left;">2023-03-12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembras con signos de gravidez</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Caiman crocodilus</td>
+<td style="text-align: left;">Babilla</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Crocodylia</td>
+<td style="text-align: left;">Alligatoridae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Malambo</td>
+<td style="text-align: left;">Ciénaga del Uvero</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.8521</td>
+<td style="text-align: right;">-74.7834</td>
+<td style="text-align: left;">2023-04-05</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1450</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Individuo adulto en orilla</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Boa constrictor</td>
+<td style="text-align: left;">Boa</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Boidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Ciénaga Grande</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9012</td>
+<td style="text-align: right;">-74.2341</td>
+<td style="text-align: left;">2023-02-18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1820</td>
+<td style="text-align: right;">4100</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembra adulta con cicatriz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Boa constrictor</td>
+<td style="text-align: left;">Boa</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Boidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Pueblo Viejo</td>
+<td style="text-align: left;">Tasajera</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.9234</td>
+<td style="text-align: right;">-74.2567</td>
+<td style="text-align: left;">2023-05-22</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1240</td>
+<td style="text-align: right;">2350</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa herpetológica</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Basiliscus basiliscus</td>
+<td style="text-align: left;">Basilisco</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Corytophanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Baranoa</td>
+<td style="text-align: left;">Pital</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7923</td>
+<td style="text-align: right;">-74.9234</td>
+<td style="text-align: left;">2023-03-30</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Machos con cresta desarrollada</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Basiliscus basiliscus</td>
+<td style="text-align: left;">Basilisco</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Corytophanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Baranoa</td>
+<td style="text-align: left;">Pital</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7923</td>
+<td style="text-align: right;">-74.9234</td>
+<td style="text-align: left;">2023-03-30</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembras sin cresta</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">Anolis auratus</td>
+<td style="text-align: left;">Camaleón dorado</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Dactyloidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Soledad</td>
+<td style="text-align: left;">Polideportivo sur</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9187</td>
+<td style="text-align: right;">-74.7654</td>
+<td style="text-align: left;">2023-06-14</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">Anolis auratus</td>
+<td style="text-align: left;">Camaleón dorado</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Dactyloidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Parque Bellavista</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9521</td>
+<td style="text-align: right;">-74.8143</td>
+<td style="text-align: left;">2023-06-14</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">Tupinambis teguixin</td>
+<td style="text-align: left;">Mato</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Teiidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Ciénaga Grande</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.8932</td>
+<td style="text-align: right;">-74.2789</td>
+<td style="text-align: left;">2023-01-25</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">645</td>
+<td style="text-align: right;">1450</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa herpetológica</td>
+<td style="text-align: left;">Individuos capturados en trampa de caída</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">Tupinambis teguixin</td>
+<td style="text-align: left;">Mato</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Teiidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Fundación</td>
+<td style="text-align: left;">Vereda Palmor</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.5234</td>
+<td style="text-align: right;">-74.1823</td>
+<td style="text-align: left;">2023-02-08</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">598</td>
+<td style="text-align: right;">1230</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Rhinella marina</td>
+<td style="text-align: left;">Sapo marino</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Bufonidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Barrio El Recreo</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9643</td>
+<td style="text-align: right;">-74.8021</td>
+<td style="text-align: left;">2023-07-03</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Activos en época de lluvias</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">Rhinella marina</td>
+<td style="text-align: left;">Sapo marino</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Bufonidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Galapa</td>
+<td style="text-align: left;">Periurbano Galapa</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.8934</td>
+<td style="text-align: right;">-74.8712</td>
+<td style="text-align: left;">2023-07-10</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">Leptodactylus fragilis</td>
+<td style="text-align: left;">Rana frágil</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Luruaco</td>
+<td style="text-align: left;">Laguna de Luruaco</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.6123</td>
+<td style="text-align: right;">-75.1423</td>
+<td style="text-align: left;">2023-08-14</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Coro nupcial activo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Leptodactylus fragilis</td>
+<td style="text-align: left;">Rana frágil</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Repelón</td>
+<td style="text-align: left;">Embalse El Guájaro</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4987</td>
+<td style="text-align: right;">-74.9312</td>
+<td style="text-align: left;">2023-08-20</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Leptodactylus colombiensis</td>
+<td style="text-align: left;">Rana de Colombia</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Montería</td>
+<td style="text-align: left;">Sinú bajo</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">8.7612</td>
+<td style="text-align: right;">-75.8923</td>
+<td style="text-align: left;">2023-09-02</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">Si</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Especie endémica del norte de Colombia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">Leptodactylus colombiensis</td>
+<td style="text-align: left;">Rana de Colombia</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Lorica</td>
+<td style="text-align: left;">Ciénaga de Lorica</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">9.2134</td>
+<td style="text-align: right;">-75.8156</td>
+<td style="text-align: left;">2023-09-12</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">Si</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Phrynohyas venulosa</td>
+<td style="text-align: left;">Rana lechosa</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Sabanalarga</td>
+<td style="text-align: left;">Pinar del Río</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.6234</td>
+<td style="text-align: right;">-74.9123</td>
+<td style="text-align: left;">2023-10-05</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de pitfall</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">Phrynohyas venulosa</td>
+<td style="text-align: left;">Rana lechosa</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Aracataca</td>
+<td style="text-align: left;">Finca La Perseverancia</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.5912</td>
+<td style="text-align: right;">-74.2034</td>
+<td style="text-align: left;">2023-10-18</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de pitfall</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">Chelonoidis carbonarius</td>
+<td style="text-align: left;">Morrocoy</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Testudinidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Usiacurí</td>
+<td style="text-align: left;">Corregimiento Cuatro Bocas</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7312</td>
+<td style="text-align: right;">-74.9923</td>
+<td style="text-align: left;">2023-03-05</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">1870</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Individuos con marcaje previo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: left;">Chelonoidis carbonarius</td>
+<td style="text-align: left;">Morrocoy</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Testudinidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Juan de Acosta</td>
+<td style="text-align: left;">Vereda La Peña</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.8134</td>
+<td style="text-align: right;">-75.0312</td>
+<td style="text-align: left;">2023-03-15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">265</td>
+<td style="text-align: right;">1640</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembra con cicatriz en plastrón</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: left;">Chelonoidis carbonarius</td>
+<td style="text-align: left;">Morrocoy</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Testudinidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Pivijay</td>
+<td style="text-align: left;">Hacienda Las Marías</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.4612</td>
+<td style="text-align: right;">-74.6234</td>
+<td style="text-align: left;">2023-04-20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">2100</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: left;">Kinosternon leucostomum</td>
+<td style="text-align: left;">Tapaculo</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Kinosternidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Malambo</td>
+<td style="text-align: left;">Ciénaga del Uvero</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.8521</td>
+<td style="text-align: right;">-74.7834</td>
+<td style="text-align: left;">2023-04-05</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">342</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de nasa</td>
+<td style="text-align: left;">Capturadas en nasa para peces</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: left;">Kinosternon leucostomum</td>
+<td style="text-align: left;">Tapaculo</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Kinosternidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Repelón</td>
+<td style="text-align: left;">Embalse El Guájaro</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4987</td>
+<td style="text-align: right;">-74.9312</td>
+<td style="text-align: left;">2023-05-18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de nasa</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25</td>
+<td style="text-align: left;">Trachemys callirostris</td>
+<td style="text-align: left;">Hicotea</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Emydidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Repelón</td>
+<td style="text-align: left;">Embalse El Guájaro</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4987</td>
+<td style="text-align: right;">-74.9312</td>
+<td style="text-align: left;">2023-05-18</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">780</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">Si</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Especie endémica amenazada</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: left;">Trachemys callirostris</td>
+<td style="text-align: left;">Hicotea</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Emydidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Campo de la Cruz</td>
+<td style="text-align: left;">Ciénaga del Totumo</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.3712</td>
+<td style="text-align: right;">-74.8923</td>
+<td style="text-align: left;">2023-06-10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">920</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">Si</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">27</td>
+<td style="text-align: left;">Trachemys callirostris</td>
+<td style="text-align: left;">Hicotea</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Testudines</td>
+<td style="text-align: left;">Emydidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Ciénaga Grande</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.9012</td>
+<td style="text-align: right;">-74.2341</td>
+<td style="text-align: left;">2023-06-22</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">175</td>
+<td style="text-align: right;">690</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">VU</td>
+<td style="text-align: left;">Si</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Grupo en orilla soleada</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">Corallus ruschenbergerii</td>
+<td style="text-align: left;">Boa de los manglares</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Boidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Isla del Rosario</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.8723</td>
+<td style="text-align: right;">-74.3156</td>
+<td style="text-align: left;">2023-02-14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1120</td>
+<td style="text-align: right;">1890</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td style="text-align: left;">Leptophis ahaetulla</td>
+<td style="text-align: left;">Lora</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Colubridae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Baranoa</td>
+<td style="text-align: left;">Pital</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7923</td>
+<td style="text-align: right;">-74.9234</td>
+<td style="text-align: left;">2023-03-30</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">645</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: left;">Leptophis ahaetulla</td>
+<td style="text-align: left;">Lora</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Colubridae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Polo Nuevo</td>
+<td style="text-align: left;">Reserva forestal</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7123</td>
+<td style="text-align: right;">-74.9812</td>
+<td style="text-align: left;">2023-04-12</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">598</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa herpetológica</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">31</td>
+<td style="text-align: left;">Mastigodryas boddaerti</td>
+<td style="text-align: left;">Cazadora rayada</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Colubridae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Palmar de Varela</td>
+<td style="text-align: left;">Bosque ripario</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.8012</td>
+<td style="text-align: right;">-74.7523</td>
+<td style="text-align: left;">2023-05-08</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">723</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">Micrurus dissoleucus</td>
+<td style="text-align: left;">Coral del Caribe</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Elapidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Piojó</td>
+<td style="text-align: left;">Área boscosa</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7523</td>
+<td style="text-align: right;">-75.0923</td>
+<td style="text-align: left;">2023-06-03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Individuo muerto en vía</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">33</td>
+<td style="text-align: left;">Bothrops asper</td>
+<td style="text-align: left;">Mapaná</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Viperidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Finca La Florida</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.8412</td>
+<td style="text-align: right;">-74.2678</td>
+<td style="text-align: left;">2023-07-15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">987</td>
+<td style="text-align: right;">743</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembra adulta capturada por comunidad</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">Bothrops asper</td>
+<td style="text-align: left;">Mapaná</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Viperidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Montería</td>
+<td style="text-align: left;">Vereda El Contento</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">8.6523</td>
+<td style="text-align: right;">-75.9234</td>
+<td style="text-align: left;">2023-08-02</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">854</td>
+<td style="text-align: right;">612</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Liberada tras medición</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">35</td>
+<td style="text-align: left;">Lachesis muta</td>
+<td style="text-align: left;">Verrugosa</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Viperidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Tierralta</td>
+<td style="text-align: left;">Río Sinú alto</td>
+<td style="text-align: left;">Bosque húmedo</td>
+<td style="text-align: right;">8.1723</td>
+<td style="text-align: right;">-76.0234</td>
+<td style="text-align: left;">2023-09-18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1678</td>
+<td style="text-align: right;">2340</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Registro fotográfico únicamente</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">36</td>
+<td style="text-align: left;">Hemidactylus frenatus</td>
+<td style="text-align: left;">Salamanqueja casera</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Gekkonidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Barrio El Prado</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9876</td>
+<td style="text-align: right;">-74.8123</td>
+<td style="text-align: left;">2023-01-10</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Especie introducida</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">37</td>
+<td style="text-align: left;">Hemidactylus frenatus</td>
+<td style="text-align: left;">Salamanqueja casera</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Gekkonidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Soledad</td>
+<td style="text-align: left;">Centro urbano</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9187</td>
+<td style="text-align: right;">-74.7654</td>
+<td style="text-align: left;">2023-01-10</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">38</td>
+<td style="text-align: left;">Gonatodes albogularis</td>
+<td style="text-align: left;">Salamanqueja de garganta blanca</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Sphaerodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Jardín Botánico</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.9712</td>
+<td style="text-align: right;">-74.8345</td>
+<td style="text-align: left;">2023-02-22</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">39</td>
+<td style="text-align: left;">Gonatodes albogularis</td>
+<td style="text-align: left;">Salamanqueja de garganta blanca</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Sphaerodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Jardín Botánico</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.9712</td>
+<td style="text-align: right;">-74.8345</td>
+<td style="text-align: left;">2023-02-22</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">Cnemidophorus lemniscatus</td>
+<td style="text-align: left;">Lobito corredor</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Teiidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Puerto Colombia</td>
+<td style="text-align: left;">Playa de Salgar</td>
+<td style="text-align: left;">Área costera</td>
+<td style="text-align: right;">11.0012</td>
+<td style="text-align: right;">-74.9123</td>
+<td style="text-align: left;">2023-03-20</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">41</td>
+<td style="text-align: left;">Cnemidophorus lemniscatus</td>
+<td style="text-align: left;">Lobito corredor</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Teiidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Tubará</td>
+<td style="text-align: left;">Área playera</td>
+<td style="text-align: left;">Área costera</td>
+<td style="text-align: right;">11.0234</td>
+<td style="text-align: right;">-74.9756</td>
+<td style="text-align: left;">2023-03-20</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42</td>
+<td style="text-align: left;">Gymnophthalmus speciosus</td>
+<td style="text-align: left;">Lagartija</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Gymnophthalmidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Luruaco</td>
+<td style="text-align: left;">Laguna de Luruaco</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.6123</td>
+<td style="text-align: right;">-75.1423</td>
+<td style="text-align: left;">2023-04-18</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de pitfall</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">43</td>
+<td style="text-align: left;">Amphisbaena fuliginosa</td>
+<td style="text-align: left;">Culebrita ciega</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Amphisbaenidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Polonuevo</td>
+<td style="text-align: left;">Área agrícola</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.7812</td>
+<td style="text-align: right;">-74.8534</td>
+<td style="text-align: left;">2023-05-30</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa de pitfall</td>
+<td style="text-align: left;">Hallada durante labranza</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44</td>
+<td style="text-align: left;">Pleurodema brachyops</td>
+<td style="text-align: left;">Rana de labio blanco</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Sabanalarga</td>
+<td style="text-align: left;">Laguna temporal</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.6234</td>
+<td style="text-align: right;">-74.9123</td>
+<td style="text-align: left;">2023-08-28</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Abundante tras primeras lluvias</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45</td>
+<td style="text-align: left;">Pleurodema brachyops</td>
+<td style="text-align: left;">Rana de labio blanco</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leptodactylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Repelón</td>
+<td style="text-align: left;">Zona anegada</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4987</td>
+<td style="text-align: right;">-74.9312</td>
+<td style="text-align: left;">2023-09-05</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">46</td>
+<td style="text-align: left;">Hypsiboas pugnax</td>
+<td style="text-align: left;">Rana toro del Caribe</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Fundación</td>
+<td style="text-align: left;">Estero Bella Vista</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4823</td>
+<td style="text-align: right;">-74.1934</td>
+<td style="text-align: left;">2023-09-22</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">47</td>
+<td style="text-align: left;">Hypsiboas pugnax</td>
+<td style="text-align: left;">Rana toro del Caribe</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Lorica</td>
+<td style="text-align: left;">Ribera Sinú</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">9.2134</td>
+<td style="text-align: right;">-75.8156</td>
+<td style="text-align: left;">2023-10-08</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48</td>
+<td style="text-align: left;">Engystomops pustulosus</td>
+<td style="text-align: left;">Tungara</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leiuperidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Parque La Loma</td>
+<td style="text-align: left;">Área urbana</td>
+<td style="text-align: right;">10.9654</td>
+<td style="text-align: right;">-74.8234</td>
+<td style="text-align: left;">2023-08-15</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">Llamada nupcial muy activa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">49</td>
+<td style="text-align: left;">Engystomops pustulosus</td>
+<td style="text-align: left;">Tungara</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Leiuperidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Galapa</td>
+<td style="text-align: left;">Charco temporal</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.8934</td>
+<td style="text-align: right;">-74.8712</td>
+<td style="text-align: left;">2023-08-22</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">50</td>
+<td style="text-align: left;">Scinax rostratus</td>
+<td style="text-align: left;">Ranita de pico</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Manatí</td>
+<td style="text-align: left;">Ciénaga La Bahía</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.4312</td>
+<td style="text-align: right;">-74.9623</td>
+<td style="text-align: left;">2023-09-10</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">51</td>
+<td style="text-align: left;">Scinax rostratus</td>
+<td style="text-align: left;">Ranita de pico</td>
+<td style="text-align: left;">Amphibia</td>
+<td style="text-align: left;">Anura</td>
+<td style="text-align: left;">Hylidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Campo de la Cruz</td>
+<td style="text-align: left;">Bordes de ciénaga</td>
+<td style="text-align: left;">Humedal</td>
+<td style="text-align: right;">10.3712</td>
+<td style="text-align: right;">-74.8923</td>
+<td style="text-align: left;">2023-09-18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Conteo nocturno</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52</td>
+<td style="text-align: left;">Thecadactylus rapicauda</td>
+<td style="text-align: left;">Salamanqueja rabuda</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Phyllodactylidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Santa Marta</td>
+<td style="text-align: left;">Sierra Nevada baja</td>
+<td style="text-align: left;">Bosque húmedo</td>
+<td style="text-align: right;">11.0234</td>
+<td style="text-align: right;">-74.1823</td>
+<td style="text-align: left;">2023-02-05</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">53</td>
+<td style="text-align: left;">Thecadactylus rapicauda</td>
+<td style="text-align: left;">Salamanqueja rabuda</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Phyllodactylidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Montería</td>
+<td style="text-align: left;">Área rural</td>
+<td style="text-align: left;">Bosque húmedo</td>
+<td style="text-align: right;">8.6523</td>
+<td style="text-align: right;">-75.9234</td>
+<td style="text-align: left;">2023-03-12</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">54</td>
+<td style="text-align: left;">Mabuya mabouya</td>
+<td style="text-align: left;">Lución del Caribe</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Scincidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Isla Salamanca</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9843</td>
+<td style="text-align: right;">-74.8312</td>
+<td style="text-align: left;">2023-04-08</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">55</td>
+<td style="text-align: left;">Mabuya mabouya</td>
+<td style="text-align: left;">Lución del Caribe</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Scincidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Puerto Colombia</td>
+<td style="text-align: left;">Vía al Mar</td>
+<td style="text-align: left;">Área costera</td>
+<td style="text-align: right;">11.0012</td>
+<td style="text-align: right;">-74.9123</td>
+<td style="text-align: left;">2023-04-15</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">56</td>
+<td style="text-align: left;">Caiman crocodilus</td>
+<td style="text-align: left;">Babilla</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Crocodylia</td>
+<td style="text-align: left;">Alligatoridae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Montería</td>
+<td style="text-align: left;">Río Sinú</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">8.7612</td>
+<td style="text-align: right;">-75.8923</td>
+<td style="text-align: left;">2023-05-20</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1280</td>
+<td style="text-align: right;">2890</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Grupo de juveniles</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">57</td>
+<td style="text-align: left;">Caiman crocodilus</td>
+<td style="text-align: left;">Babilla</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Crocodylia</td>
+<td style="text-align: left;">Alligatoridae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Ciénaga Grande</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.9012</td>
+<td style="text-align: right;">-74.2341</td>
+<td style="text-align: left;">2023-06-14</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1560</td>
+<td style="text-align: right;">3450</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">58</td>
+<td style="text-align: left;">Iguana iguana</td>
+<td style="text-align: left;">Iguana verde</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Iguanidae</td>
+<td style="text-align: left;">Córdoba</td>
+<td style="text-align: left;">Montería</td>
+<td style="text-align: left;">Río Sinú</td>
+<td style="text-align: left;">Bosque ripario</td>
+<td style="text-align: right;">8.7612</td>
+<td style="text-align: right;">-75.8923</td>
+<td style="text-align: left;">2023-07-05</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">212</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Grupo en ramas sobre el río</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">59</td>
+<td style="text-align: left;">Anolis tropidogaster</td>
+<td style="text-align: left;">Anolis de collar</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Dactyloidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Santa Marta</td>
+<td style="text-align: left;">Sierra Nevada baja</td>
+<td style="text-align: left;">Bosque húmedo</td>
+<td style="text-align: right;">11.0234</td>
+<td style="text-align: right;">-74.1823</td>
+<td style="text-align: left;">2023-03-25</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60</td>
+<td style="text-align: left;">Anolis tropidogaster</td>
+<td style="text-align: left;">Anolis de collar</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Dactyloidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Santa Marta</td>
+<td style="text-align: left;">Sierra Nevada baja</td>
+<td style="text-align: left;">Bosque húmedo</td>
+<td style="text-align: right;">11.0234</td>
+<td style="text-align: right;">-74.1823</td>
+<td style="text-align: left;">2023-03-25</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dimensiones del data frame: 60 Filas, 21 Columnas.</code></pre>
+</div>
+</div>
+<section id="primeros-registros" class="level3">
+<h3 class="anchored" data-anchor-id="primeros-registros">Primeros registros</h3>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 3%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 2%">
+<col style="width: 1%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_registro</th>
+<th style="text-align: left;">especie</th>
+<th style="text-align: left;">nombre_comun</th>
+<th style="text-align: left;">clase</th>
+<th style="text-align: left;">orden</th>
+<th style="text-align: left;">familia</th>
+<th style="text-align: left;">departamento</th>
+<th style="text-align: left;">municipio</th>
+<th style="text-align: left;">localidad</th>
+<th style="text-align: left;">ecosistema</th>
+<th style="text-align: right;">latitud</th>
+<th style="text-align: right;">longitud</th>
+<th style="text-align: left;">fecha</th>
+<th style="text-align: right;">num_individuos</th>
+<th style="text-align: right;">longitud_svl_mm</th>
+<th style="text-align: right;">peso_g</th>
+<th style="text-align: left;">sexo</th>
+<th style="text-align: left;">estado_uicn</th>
+<th style="text-align: left;">endemica_colombia</th>
+<th style="text-align: left;">metodo_captura</th>
+<th style="text-align: left;">observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Iguana iguana</td>
+<td style="text-align: left;">Iguana verde</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Iguanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Isla Salamanca</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9843</td>
+<td style="text-align: right;">-74.8312</td>
+<td style="text-align: left;">2023-03-12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Adulto reproductivo</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Iguana iguana</td>
+<td style="text-align: left;">Iguana verde</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Iguanidae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Barranquilla</td>
+<td style="text-align: left;">Isla Salamanca</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9843</td>
+<td style="text-align: right;">-74.8312</td>
+<td style="text-align: left;">2023-03-12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembras con signos de gravidez</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Caiman crocodilus</td>
+<td style="text-align: left;">Babilla</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Crocodylia</td>
+<td style="text-align: left;">Alligatoridae</td>
+<td style="text-align: left;">Atlántico</td>
+<td style="text-align: left;">Malambo</td>
+<td style="text-align: left;">Ciénaga del Uvero</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: right;">10.8521</td>
+<td style="text-align: right;">-74.7834</td>
+<td style="text-align: left;">2023-04-05</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1450</td>
+<td style="text-align: right;">3200</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Avistamiento</td>
+<td style="text-align: left;">Individuo adulto en orilla</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Boa constrictor</td>
+<td style="text-align: left;">Boa</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Boidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Ciénaga</td>
+<td style="text-align: left;">Ciénaga Grande</td>
+<td style="text-align: left;">Manglar</td>
+<td style="text-align: right;">10.9012</td>
+<td style="text-align: right;">-74.2341</td>
+<td style="text-align: left;">2023-02-18</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1820</td>
+<td style="text-align: right;">4100</td>
+<td style="text-align: left;">F</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Captura manual</td>
+<td style="text-align: left;">Hembra adulta con cicatriz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Boa constrictor</td>
+<td style="text-align: left;">Boa</td>
+<td style="text-align: left;">Reptilia</td>
+<td style="text-align: left;">Squamata</td>
+<td style="text-align: left;">Boidae</td>
+<td style="text-align: left;">Magdalena</td>
+<td style="text-align: left;">Pueblo Viejo</td>
+<td style="text-align: left;">Tasajera</td>
+<td style="text-align: left;">Bosque seco</td>
+<td style="text-align: right;">10.9234</td>
+<td style="text-align: right;">-74.2567</td>
+<td style="text-align: left;">2023-05-22</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1240</td>
+<td style="text-align: right;">2350</td>
+<td style="text-align: left;">M</td>
+<td style="text-align: left;">LC</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Trampa herpetológica</td>
+<td style="text-align: left;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="estructura-del-data-frame" class="level3">
+<h3 class="anchored" data-anchor-id="estructura-del-data-frame">Estructura del data frame</h3>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   60 obs. of  21 variables:
+ $ id_registro      : int  1 2 3 4 5 6 7 8 9 10 ...
+ $ especie          : chr  "Iguana iguana" "Iguana iguana" "Caiman crocodilus" "Boa constrictor" ...
+ $ nombre_comun     : chr  "Iguana verde" "Iguana verde" "Babilla" "Boa" ...
+ $ clase            : chr  "Reptilia" "Reptilia" "Reptilia" "Reptilia" ...
+ $ orden            : chr  "Squamata" "Squamata" "Crocodylia" "Squamata" ...
+ $ familia          : chr  "Iguanidae" "Iguanidae" "Alligatoridae" "Boidae" ...
+ $ departamento     : chr  "Atlántico" "Atlántico" "Atlántico" "Magdalena" ...
+ $ municipio        : chr  "Barranquilla" "Barranquilla" "Malambo" "Ciénaga" ...
+ $ localidad        : chr  "Isla Salamanca" "Isla Salamanca" "Ciénaga del Uvero" "Ciénaga Grande" ...
+ $ ecosistema       : chr  "Manglar" "Manglar" "Ciénaga" "Manglar" ...
+ $ latitud          : num  11 11 10.9 10.9 10.9 ...
+ $ longitud         : num  -74.8 -74.8 -74.8 -74.2 -74.3 ...
+ $ fecha            : chr  "2023-03-12" "2023-03-12" "2023-04-05" "2023-02-18" ...
+ $ num_individuos   : int  3 5 1 1 1 2 4 6 9 2 ...
+ $ longitud_svl_mm  : int  312 275 1450 1820 1240 187 134 72 58 645 ...
+ $ peso_g           : int  245 198 3200 4100 2350 78 42 8 5 1450 ...
+ $ sexo             : chr  "M" "F" "M" "F" ...
+ $ estado_uicn      : chr  "LC" "LC" "LC" "LC" ...
+ $ endemica_colombia: chr  "No" "No" "No" "No" ...
+ $ metodo_captura   : chr  "Captura manual" "Captura manual" "Avistamiento" "Captura manual" ...
+ $ observaciones    : chr  "Adulto reproductivo" "Hembras con signos de gravidez" "Individuo adulto en orilla" "Hembra adulta con cicatriz" ...</code></pre>
+</div>
+<div class="cell-output-display">
+
+</div>
+</div>
+<p>La información registrada en este marco de datos consta de 60 observaciones de 21 variables, de las cuales 4 son de tipo “entero”, 2 de tipo “numerico” y los datos restantes de de tipo “caracter” . Al registrar distintas clase nos permite obtener información general de la herpetofauna de la región, pero también nos permite ahondar específicamente en algunos ordenes y familias.</p>
+<hr>
+</section>
+</section>
+<section id="análisis-exploratorio" class="level2">
+<h2 class="anchored" data-anchor-id="análisis-exploratorio">Análisis exploratorio</h2>
+<section id="gráfico-1-registros-por-ecosistema" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-1-registros-por-ecosistema">Gráfico 1: Registros por ecosistema</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Taller3_barrera_jair_files/figure-html/gráfico-por-ecosistema-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Número de registros de herpetofauna por ecosistema. Datos del Caribe colombiano (Atlántico, Córdoba, Magdalena).</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Los ecosistemas con mayor representatividad en términos de registros fueron el <strong>Bosque Seco Tropical (BST)</strong> y los <strong>humedales</strong> (Gráfico 1), lo que subraya la relevancia de estas coberturas para la herpetofauna del Caribe colombiano. No obstante, el número de registros en ciénagas, manglares y áreas boscosas resultó inferior a lo esperado, considerando el potencial de biodiversidad que teóricamente albergan estos hábitats. Esta discrepancia amerita una evaluación profunda de los factores subyacentes, tales como posibles efectos de la contaminación antropogénica, el deterioro progresivo de la calidad del ecosistema o una representatividad insuficiente en el diseño de los sitios de muestreo.</p>
+</section>
+<section id="gráfico-2-variable-morfométrica-por-clase" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-2-variable-morfométrica-por-clase">Gráfico 2: Variable morfométrica por clase</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Taller3_barrera_jair_files/figure-html/gráfico-dispersión-longitudsvl-vs-peso-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Relación longitud SVL vs peso de todos los registros</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="gráfico-3-distribución-de-longitud-svl-mm-por-clase" class="level3">
+<h3 class="anchored" data-anchor-id="gráfico-3-distribución-de-longitud-svl-mm-por-clase">Gráfico 3: Distribución de longitud svl (mm) por clase</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="Taller3_barrera_jair_files/figure-html/boxplot-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Distribución de la longitud hocico-cloaca (SVL, mm) por clase taxonómica. como es de esperarse, los reptiles tienen mayor variabilidad.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Los gráficos 2 y 3 presentan datos de carácter morfométrico. En el primero, la dispersión de los puntos revela una marcada diferencia en la variabilidad de la relación longitud-peso entre las clases Amphibia y Reptilia. Esta tendencia es consistente con el segundo gráfico, donde los reptiles exhibieron longitudes hocico-cloaca SVL significativamente mayores a las de los anfibios. Por su parte, el análisis del diagrama de caja para Reptilia en el gráfico 2 indica una asimetría en la distribución de los datos. Este comportamiento es coherente tanto con la naturaleza de los grupos taxonómicos evaluados como con las características de la zona de estudio; la región Caribe colombiana se caracteriza por una mayor extensión de Bosque Seco Tropical BST en comparación con ecosistemas lénticos como humedales y ciénagas, lo que favorece el registro de especies de reptiles pequeños asociados al bosque seco frente a grandes reptiles, tales como Boa constrictor, Lachesis muta, Caiman crocodilus , que son los datos atípicos resaltados sobre el bigote de la caja.</p>
+<hr>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Sobre el contenido del texto
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las afirmaciones hechas en la introducción y el cuerpo de trabajo se realizaron bajo el supuesto del autor. Aunque se escribió del conocimiento, no se puede tomar como autoridad en el tema. Dado la flexibilidad de este trabajo el autor no consideró necesario citar bibliográfica-mente esas afirmaciones.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="reflexiones" class="level2">
+<h2 class="anchored" data-anchor-id="reflexiones">Reflexiones</h2>
+<p>Quarto nos da la facilidad de integrar código junto a la interpretación analizada de una forma visual y estructurada. Esto hace que las investigaciones y datos sean más fáciles de compartir, reproducir y cambiar.</p>
+<p>Por ejemplo, alguien que quiera hacer un ejercicio parecido con registros de este data frame pero con datos de años más recientes. Solo tendrían que cambiar el data frame o añadir otro archivo a la carpeta de datos y correr el mismo código que se ha escrito en este informe. De esa forma tendrá información para poder comparar.</p>
+<p>Otra facilidad que da quarto es su posibilidad de integración con Git y su control de versiones. Al ser capaz de ofertar datos y análisis en mundo de código abierto, da la posibilidad de dispara exponencial-mente el conocimiento y su divulgación. Por ejemplo, un proyecto de millones de datos, en los que miles de científicos trabajando a la vez con distintos enfoques y objetivos a partir de la misma información. Eso permite ahondar en áreas de conocimiento de manera más rápida y eficiente.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
